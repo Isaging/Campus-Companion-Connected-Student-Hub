@@ -2,6 +2,14 @@
 
 A new Flutter project.
 
+## Group: AusFitious
+
+- Alvarez, Joyce
+- Ronario, Johanne Carl
+- Metillo, Mike Angelo
+
+Repository: https://github.com/Isaging/Campus-Companion-Connected-Student-Hub
+
 ## Getting Started
 
 This project is a starting point for a Flutter application.
