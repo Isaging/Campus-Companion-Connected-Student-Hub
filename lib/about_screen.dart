@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import 'app_drawer.dart';
+import 'home_screen.dart';
 
 /// Sample student identity carried over from the Midterm Campus Companion app.
 /// Update these constants if your Midterm used different sample details.
@@ -15,10 +16,20 @@ const String _sampleStudentCourse =
 
 /// About screen reachable from [AppDrawer].
 ///
-/// Reuses the Campus Companion visual theme and sample student identity from
-/// the Midterm, alongside group and feature information for the Finals Hub.
+/// Treated as a distinct root route on the single root Flutter [Navigator]
+/// (no nested Navigator). Reuses the Campus Companion visual theme and sample
+/// student identity from the Midterm, alongside group and feature information
+/// for the Finals Hub.
 class AboutScreen extends StatelessWidget {
   const AboutScreen({super.key});
+
+  void _goHome(BuildContext context) {
+    Navigator.pushAndRemoveUntil(
+      context,
+      MaterialPageRoute<void>(builder: (_) => const HomeScreen()),
+      (route) => false,
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -173,6 +184,14 @@ class AboutScreen extends StatelessWidget {
                 ],
               ),
             ),
+          ),
+          const SizedBox(height: 16),
+
+          // Direct button back to Home while keeping the Drawer available.
+          FilledButton.icon(
+            onPressed: () => _goHome(context),
+            icon: const Icon(Icons.home_outlined),
+            label: const Text('Go Home'),
           ),
         ],
       ),

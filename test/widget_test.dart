@@ -77,4 +77,29 @@ void main() {
     expect(find.byType(AboutScreen), findsNothing);
     expect(navigatorState.canPop(), isFalse);
   });
+
+  testWidgets('About Go Home button returns to Home without stacking', (
+    WidgetTester tester,
+  ) async {
+    await tester.pumpWidget(const CampusCompanionApp());
+
+    await tester.tap(find.byTooltip('Open navigation menu'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('About'));
+    await tester.pumpAndSettle();
+
+    expect(find.byType(AboutScreen), findsOneWidget);
+
+    await tester.scrollUntilVisible(
+      find.text('Go Home'),
+      200,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tester.tap(find.text('Go Home'));
+    await tester.pumpAndSettle();
+
+    expect(find.byType(HomeScreen), findsOneWidget);
+    final navigatorState = tester.state<NavigatorState>(find.byType(Navigator));
+    expect(navigatorState.canPop(), isFalse);
+  });
 }

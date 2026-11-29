@@ -9,8 +9,9 @@ enum AppDrawerSection { home, about }
 /// Shared navigation drawer for the top-level screens ([HomeScreen] and
 /// [AboutScreen]).
 ///
-/// Uses [Navigator.pushAndRemoveUntil] so switching between Drawer entries
-/// replaces the stack instead of piling up repeated screens.
+/// Uses the single root Flutter [Navigator] with [Navigator.pushAndRemoveUntil]
+/// (built-in API, no nested Navigator) so switching between Home and About
+/// treats each as a distinct root route without piling up the stack.
 class AppDrawer extends StatelessWidget {
   final AppDrawerSection currentSection;
 
@@ -43,8 +44,8 @@ class AppDrawer extends StatelessWidget {
     return Drawer(
       child: Column(
         children: [
-          DrawerHeader(
-            margin: EdgeInsets.zero,
+          Container(
+            width: double.infinity,
             decoration: BoxDecoration(
               gradient: LinearGradient(
                 colors: [
@@ -55,37 +56,40 @@ class AppDrawer extends StatelessWidget {
                 end: Alignment.bottomRight,
               ),
             ),
-            child: SizedBox(
-              width: double.infinity,
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                mainAxisAlignment: MainAxisAlignment.end,
-                children: [
-                  CircleAvatar(
-                    radius: 26,
-                    backgroundColor: colorScheme.onPrimary,
-                    child: Icon(
-                      Icons.school,
-                      size: 28,
-                      color: colorScheme.primary,
+            child: SafeArea(
+              bottom: false,
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(16, 20, 16, 20),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    CircleAvatar(
+                      radius: 26,
+                      backgroundColor: colorScheme.onPrimary,
+                      child: Icon(
+                        Icons.school,
+                        size: 28,
+                        color: colorScheme.primary,
+                      ),
                     ),
-                  ),
-                  const SizedBox(height: 12),
-                  Text(
-                    'Campus Companion',
-                    style: theme.textTheme.titleLarge?.copyWith(
-                      color: colorScheme.onPrimary,
-                      fontWeight: FontWeight.bold,
+                    const SizedBox(height: 12),
+                    Text(
+                      'Campus Companion',
+                      style: theme.textTheme.titleLarge?.copyWith(
+                        color: colorScheme.onPrimary,
+                        fontWeight: FontWeight.bold,
+                      ),
                     ),
-                  ),
-                  const SizedBox(height: 2),
-                  Text(
-                    'Connected Student Hub',
-                    style: theme.textTheme.bodyMedium?.copyWith(
-                      color: colorScheme.onPrimary.withValues(alpha: 0.9),
+                    const SizedBox(height: 2),
+                    Text(
+                      'Connected Student Hub',
+                      style: theme.textTheme.bodyMedium?.copyWith(
+                        color: colorScheme.onPrimary.withValues(alpha: 0.9),
+                      ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
             ),
           ),

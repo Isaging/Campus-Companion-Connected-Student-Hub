@@ -10,6 +10,11 @@ void main() {
   runApp(const CampusCompanionApp());
 }
 
+/// Root widget for Campus Companion: Connected Student Hub.
+///
+/// Navigation design (Lab 5): Uses a single root Flutter [Navigator] provided
+/// by [MaterialApp] with built-in [MaterialPageRoute] transitions (no nested
+/// Navigator and no third-party navigation package).
 class CampusCompanionApp extends StatelessWidget {
   const CampusCompanionApp({super.key});
 

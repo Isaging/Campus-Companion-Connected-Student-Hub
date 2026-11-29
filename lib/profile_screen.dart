@@ -55,6 +55,14 @@ class ProfileScreen extends StatelessWidget {
               ),
             ),
           ),
+          const SizedBox(height: 16),
+
+          // Explicit pop action in addition to the AppBar back arrow.
+          OutlinedButton.icon(
+            onPressed: () => Navigator.pop(context),
+            icon: const Icon(Icons.arrow_back),
+            label: const Text('Back to Home'),
+          ),
         ],
       ),
     );
