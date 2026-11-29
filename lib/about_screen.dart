@@ -6,7 +6,7 @@ import 'app_drawer.dart';
 /// Update these constants if your Midterm used different sample details.
 const String _sampleStudentName = 'Joyce Alvarez';
 const String _sampleStudentInitials = 'JA';
-const String _sampleStudentId = '2024-00123 (Sample)';
+const String _sampleStudentId = '202402770';
 const String _sampleStudentProgram = 'BS Computer Science';
 const String _sampleStudentCampus =
     'Cavite State University — Don Severino de las Alas Campus';
