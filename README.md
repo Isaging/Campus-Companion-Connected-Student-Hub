@@ -44,7 +44,7 @@
   - Built `AppDrawer` with **Home** and **About** menu entries using `Navigator.pushAndRemoveUntil` after closing the drawer so the navigation stack does not pile up.
   - Built `HomeScreen` with a **Community Profile** card/button that opens `ProfileScreen` via `Navigator.push`, and embedded Johanne's `ResourceList` on Home.
   - Built `ProfileScreen` as the host for Angelo's `CommunityProfileCard`, with the `AppBar` back arrow and a **Back to Home** button handling `Navigator.pop`.
-  - Built `AboutScreen` reusing the Midterm Campus Companion theme and sample student identity, with a **Go Home** button while keeping the Drawer available.
+  - Built `AboutScreen` reusing the Midterm Campus Companion theme and sample student identity, now showing the student profile picture from `assets/posa.jpg` and the `assets/ilovecvsu.jpg` image, with a **Go Home** button while keeping the Drawer available.
   - Added widget tests verifying Home resources, Profile push/pop, and Drawer navigation without stacking.
 
 ### Johanne Carl Ronario — Campus Resources & Detail
@@ -86,6 +86,9 @@ test/
 └── widget_test.dart              # Navigation, Drawer, and Home/Profile/About widget tests
 evidence/
 └── README.md                     # Screenshot checklist for exam verification
+assets/
+├── posa.jpg                      # Sample student profile picture (About screen)
+└── ilovecvsu.jpg                 # About section image
 ```
 
 ## Navigation Architecture Note
@@ -101,6 +104,10 @@ This project uses a **single root Flutter `Navigator`** provided by `MaterialApp
 - Flutter SDK installed and on your `PATH` (Dart SDK `^3.14.0`)
 - An Android emulator, physical Android device (with USB debugging enabled), Chrome, or Windows desktop target
 - Active internet connection to fetch live profiles from `https://randomuser.me/api`
+
+The About screen images live in `assets/` and are already registered in
+`pubspec.yaml` under `flutter: assets: - assets/`, so `flutter pub get` is all
+that is needed — no manual asset setup.
 
 ### Steps
 
