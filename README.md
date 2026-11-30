@@ -27,6 +27,14 @@
 | 2   | Ronario, Johanne Carl  | Campus Resources List & Details |
 | 3   | Metillo, Mike Angelo   | Community Profile Web API Integration |
 
+### Contribution Table
+
+| Name | Files | Main contribution |
+| --- | --- | --- |
+| Joyce Alvarez | `main.dart`, `app_drawer.dart`, `home_screen.dart`, `profile_screen.dart`, `about_screen.dart` | Navigation and app shell |
+| Johanne Carl Ronario | `resource.dart`, `resource_list.dart`, `resource_detail_screen.dart` | Campus Resources and detail |
+| Mike Angelo Metillo | `user_profile.dart`, `profile_service.dart`, `community_profile_card.dart`, `profile_detail_screen.dart` | Random User API |
+
 ## Individual Contribution Map
 
 ### Joyce Alvarez — Navigation & App Shell
@@ -122,6 +130,11 @@ This project uses a **single root Flutter `Navigator`** provided by `MaterialApp
    ```bash
    flutter analyze
    flutter test
+   ```
+
+6. **Build a release APK (optional):**
+   ```bash
+   flutter build apk --release
    ```
 
 ## Privacy & Verification Evidence
