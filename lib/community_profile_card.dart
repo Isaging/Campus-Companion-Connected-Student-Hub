@@ -102,6 +102,7 @@ class _CommunityProfileCardState extends State<CommunityProfileCard> {
     final profile = _profile!;
     return Card(
       child: ListTile(
+        contentPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16), 
         leading: GestureDetector(
           onTap: _openDetail, // tapping the picture also opens detail
           child: CircleAvatar(

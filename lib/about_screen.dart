@@ -51,11 +51,9 @@ class AboutScreen extends StatelessWidget {
                   CircleAvatar(
                     radius: 36,
                     backgroundColor: colorScheme.primaryContainer,
-                    child: Text(
-                      _sampleStudentInitials,
-                      style: theme.textTheme.headlineSmall?.copyWith(
-                        color: colorScheme.onPrimaryContainer,
-                        fontWeight: FontWeight.bold,
+                    child: ClipOval(
+                      child: Image.asset(
+                        "assets/posa.jpg"
                       ),
                     ),
                   ),
@@ -69,7 +67,7 @@ class AboutScreen extends StatelessWidget {
                   ),
                   const SizedBox(height: 4),
                   Text(
-                    '$_sampleStudentProgram • Sample Student Identity',
+                    '$_sampleStudentProgram',
                     textAlign: TextAlign.center,
                     style: theme.textTheme.bodyMedium?.copyWith(
                       color: colorScheme.onSurfaceVariant,
@@ -126,6 +124,9 @@ class AboutScreen extends StatelessWidget {
                         ),
                       ),
                     ],
+                  ),
+                  Image.asset(
+                    "assets/ilovecvsu.jpg"
                   ),
                   const SizedBox(height: 8),
                   Text(
